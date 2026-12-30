@@ -1,421 +1,1496 @@
 <!doctype html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18366b">
-  <title>ClassVoice — Teacher Evaluation</title>
+  <meta name="theme-color" content="#174B3A">
+  <meta name="description" content="Musa bin Nusair School lesson feedback platform">
+  <title>Musa bin Nusair School | Lesson Feedback</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root{--navy:#18366b;--navy2:#234880;--blue:#5d79b8;--pale:#f4f6fc;--ink:#25334d;--muted:#77839a;--line:#e4e8f0;--gold:#e8b84c;--green:#448a74;--white:#fff;--shadow:0 14px 42px rgba(38,55,95,.09)}
-    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f7fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px max(24px,calc((100vw - 1160px)/2));background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand img{display:block;width:126px;height:38px;object-fit:contain;border-radius:8px;background:var(--navy);padding:4px 7px}.brand-copy strong,.brand-copy small{display:block}.brand-copy strong{font-size:15px}.brand-copy small{margin-top:2px;color:var(--muted);font-size:10px}.nav{display:flex;align-items:center;gap:7px}.nav button{border:0;background:transparent;color:#5e6a80;padding:10px 13px;border-radius:10px;font-size:12px}.nav button:hover,.nav button.active{background:#f0f3fb;color:var(--navy)}.nav .logout{color:var(--navy);font-weight:700}.wrap{width:min(1120px,calc(100% - 36px));margin:0 auto}.page{display:none;min-height:calc(100vh - 144px);padding:42px 0 56px}.page.active{display:block}.footer{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:22px max(24px,calc((100vw - 1160px)/2));background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.footer .brand img{width:106px;height:32px}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#6179ad;font-size:11px;font-weight:700;letter-spacing:.02em}.muted{color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.04em;margin:11px 0 12px}h2{font-size:25px;letter-spacing:-.025em;margin:7px 0 8px}h3{font-size:15px;margin:0 0 6px}p{line-height:1.65}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 17px;border:1px solid transparent;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 7px 15px rgba(24,54,107,.12)}.btn:hover{background:#25477f}.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line);box-shadow:none}.btn.full{width:100%}.notice{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid #e7ebf2;border-radius:11px;background:#fff;color:#77839a;font-size:11px;line-height:1.5}.dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#89a0ce}
-    /* Login */
-    .login-card{width:min(850px,100%);margin:18px auto 0;display:grid;grid-template-columns:.92fr 1.08fr;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow)}.login-intro{display:flex;flex-direction:column;justify-content:center;padding:38px;background:linear-gradient(145deg,#23477f,#142e5c);color:#fff}.login-intro .brand{margin-bottom:auto}.login-intro .brand-copy strong,.login-intro .brand-copy small{color:#fff}.login-intro .brand-copy small{opacity:.7}.login-intro h2{font-size:32px;line-height:1.25;margin:48px 0 12px}.login-intro p{max-width:310px;color:#dce5f4;font-size:13px}.login-form{padding:38px clamp(24px,5vw,54px)}.login-form h2{text-align:center}.login-form .sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-weight:650;color:#495772;font-size:11px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:#91a6d1;box-shadow:0 0 0 3px #edf1fa}.hint{font-size:10px;color:var(--muted);margin:-3px 0 14px}.error{min-height:16px;color:#ae3e4b;font-size:11px;margin:0 0 10px}.small-note{text-align:center;margin-top:15px}.login-flow{font-size:10px;color:#61708a;text-align:center;margin-top:15px;line-height:1.6}
-    .account-type-choices{display:grid;gap:10px;margin:18px 0 20px}.account-type-choice{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}.account-type-choice:hover,.account-type-choice:focus-visible{border-color:#9aadd7;background:#fafbff;outline:none}.account-type-choice:active{transform:translateY(1px)}.role-choice-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:12px;background:#eff3ff;color:#5674b4;font-weight:800}.role-choice-copy{display:flex;flex:1;flex-direction:column;gap:4px}.role-choice-copy strong{font-size:12px}.role-choice-copy small{color:var(--muted);font-size:10px;line-height:1.55}.role-choice-arrow{color:#8192b4;font-size:18px}.login-back{display:inline-flex;align-items:center;gap:5px;margin:0 0 10px;padding:5px 0;border:0;background:transparent;color:#61749b;font-size:10px;font-weight:600;cursor:pointer}.login-back:hover{color:var(--navy)}
-    /* Home */
-    .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:36px;padding:52px 0 38px}.hero-copy{max-width:560px}.hero-copy h1 span{color:var(--blue)}.hero-copy>p{max-width:530px;color:#69768d;font-size:15px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 13px}.hero-proof{display:flex;gap:18px;color:#72809a;font-size:11px}.hero-art{min-height:280px;display:grid;place-items:center;position:relative}.book-stack{width:min(330px,90%);height:220px;position:relative;display:flex;align-items:flex-end;justify-content:center}.book{position:absolute;width:250px;height:44px;border-radius:8px;background:linear-gradient(90deg,#d7e1f4,#fff 50%,#a7b9d9);border:1px solid #d8e0ed;box-shadow:0 10px 20px #243d6a18}.book.one{bottom:18px;transform:rotate(-5deg)}.book.two{bottom:63px;width:220px;background:linear-gradient(90deg,#e9d5bd,#fff,#c6d8ee);transform:rotate(4deg)}.cap{position:absolute;bottom:110px;width:190px;height:76px;background:var(--navy);clip-path:polygon(50% 0,100% 35%,50% 70%,0 35%);filter:drop-shadow(0 12px 12px #172d572c)}.cap:after{content:"";position:absolute;width:60px;height:48px;background:#294a7f;left:65px;top:45px;clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}.tassel{position:absolute;bottom:104px;left:58%;width:4px;height:82px;background:var(--gold);transform:rotate(-15deg);border-radius:3px}.art-label{position:absolute;bottom:0;color:#8792a5;font-size:11px}.steps{padding:18px 0 32px}.steps-head{margin-bottom:17px}.steps-head h2{font-size:24px}.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step-card,.panel,.metric,.teacher-card,.criteria-box,.success-box{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 5px 20px rgba(40,55,90,.035)}.step-card{display:flex;gap:13px;align-items:flex-start;padding:17px}.step-num{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#eff2fa;color:var(--navy);font-weight:800}.step-card p{margin:0;color:var(--muted);font-size:11px}
-    /* Evaluation */
-    .page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}.page-heading p{margin:0;color:var(--muted);font-size:12px}.privacy-pill{display:flex;align-items:center;gap:9px;padding:10px 13px;background:#f1f8f5;border:1px solid #dcece5;color:#376b5d;border-radius:11px;font-size:11px;font-weight:700}.form-card{max-width:920px;margin:0 auto;padding:24px clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:var(--shadow)}.step-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:13px}.step-title .step-num{flex:0 0 30px}.step-title p{margin:0;color:var(--muted);font-size:11px}.teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 24px 40px}.teacher-card{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;text-align:left;color:var(--ink);cursor:pointer}.teacher-card:hover{border-color:#afbfdf;background:#fbfcff}.teacher-card.selected{background:#f2f5fc;border-color:#7891c3;box-shadow:0 0 0 2px #7891c31b}.teacher-avatar{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:10px;background:#edf1fa;color:#5874af;font-size:14px;font-weight:800}.teacher-name{flex:1;min-width:0}.teacher-name strong,.teacher-name small{display:block}.teacher-name strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.teacher-name small{margin-top:4px;color:var(--muted);font-size:10px}.checkmark{width:20px;height:20px;display:grid;place-items:center;border:1px solid #dce2ed;border-radius:50%;color:#fff}.selected .checkmark{background:var(--blue);border-color:var(--blue)}.criteria-box{margin:0 0 24px 40px;padding:3px 13px;background:#fdfdff}.criterion{min-height:47px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #eef0f5}.criterion:last-child{border:0}.criterion span{font-size:11px;color:#465573}.stars{display:flex;direction:ltr;gap:1px}.star{padding:1px 3px;border:0;background:transparent;color:#c7cfdd;font-size:21px;line-height:1}.star.on{color:var(--gold)}.comment-field{margin-left:40px}.comment-field textarea{min-height:82px;resize:vertical}.submit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 0 40px}.submit-row small{color:var(--muted);font-size:10px}.form-card>.notice{margin:16px 0 0 40px}.success-box{max-width:620px;margin:20px auto;padding:34px;text-align:center}.success-symbol{width:54px;height:54px;margin:0 auto 14px;display:grid;place-items:center;border-radius:18px;background:#e8f5ef;color:var(--green);font-size:26px}.success-box p{color:var(--muted)}.success-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-    /* Results */
-    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:20px 0}.metric{padding:15px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;margin:6px 0;font-size:25px;color:var(--navy)}.metric p{margin:0;color:var(--muted);font-size:10px}.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{padding:18px}.panel>p{margin:0 0 15px;color:var(--muted);font-size:11px}.barrow{display:grid;grid-template-columns:180px 1fr 34px;gap:10px;align-items:center;margin:12px 0}.barrow label{font-size:10px;color:#53617a}.track{height:9px;border-radius:8px;background:#edf0f6;overflow:hidden}.fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#7f98ca,#385c9b)}.barrow b{font-size:10px;color:#53617a}.comment-list{display:grid;gap:9px}.comment{padding:11px;border-radius:10px;background:#f7f8fb;color:#4a5770;font-size:11px;line-height:1.6}.comment small{display:block;margin-top:5px;color:var(--muted);font-size:10px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:11px}.privacy-foot{margin-top:15px;font-size:10px;color:var(--muted)}
-    @media(max-width:760px){.topbar{height:auto;min-height:64px;padding:9px 14px;flex-wrap:wrap}.brand img{width:103px;height:32px}.brand-copy strong{font-size:13px}.nav{width:100%;justify-content:space-between;gap:2px}.nav button{padding:8px 7px;font-size:10px}.wrap{width:calc(100% - 28px)}.page{padding:26px 0 36px}.login-card{grid-template-columns:1fr;margin-top:0}.login-intro{padding:20px 22px}.login-intro h2{margin:23px 0 7px;font-size:25px}.login-intro p{font-size:11px;margin-bottom:0}.login-form{padding:25px 22px}.hero{grid-template-columns:1fr;gap:8px;padding:32px 0 20px}.hero-copy>p{font-size:13px}.hero-art{min-height:220px}.book-stack{transform:scale(.82)}.step-grid{grid-template-columns:1fr}.step-card{padding:14px}.page-heading{align-items:flex-start;flex-direction:column}.teacher-grid{grid-template-columns:1fr;margin-left:0}.criteria-box,.comment-field,.submit-row,.form-card>.notice{margin-left:0}.criterion{gap:4px}.criterion span{font-size:9px}.star{font-size:19px;padding-inline:2px}.submit-row{align-items:stretch;flex-direction:column}.submit-row .btn{width:100%}.metrics{grid-template-columns:repeat(2,1fr)}.results-grid{grid-template-columns:1fr}.barrow{grid-template-columns:minmax(112px,1fr) 1.1fr 30px}.footer{padding:17px 14px;flex-wrap:wrap}.footer .brand img{width:90px;height:29px}.success-box{padding:26px 18px}}
-    @media(max-width:380px){.brand-copy{display:none}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}.privacy-pill{font-size:10px}.criterion span{max-width:145px}.barrow{grid-template-columns:minmax(95px,1fr) 1fr 28px}}
+    :root {
+      --green: #174B3A;
+      --gold: #D5B66A;
+      --ivory: #F5F3EB;
+      --ink: #20352B;
+      --muted: #718078;
+      --line: #e4e8e2;
+      --shadow: 0 18px 55px rgba(23, 75, 58, .09)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 36px));
+      margin: auto
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #12231d;
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .topbar-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      width: min(1160px, calc(100% - 40px));
+      margin: auto
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none
+    }
+
+    .emblem {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      overflow: hidden;
+      border: 1px solid #e9dfc5;
+      border-radius: 12px;
+      background: #fff
+    }
+
+    .emblem img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .brand-copy strong,
+    .brand-copy small {
+      display: block
+    }
+
+    .brand-copy strong {
+      font-size: 15px
+    }
+
+    .brand-copy small {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .76)
+    }
+
+    .topbar-inner {
+      direction: ltr
+    }
+
+    .header-actions,
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .ministry-logo-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      padding: 4px 0 4px 12px;
+      border-left: 1px solid rgba(255, 255, 255, .24)
+    }
+
+    .ministry-logo-link img {
+      display: block;
+      width: min(204px, 28vw);
+      height: auto;
+      max-height: 56px;
+      object-fit: contain
+    }
+
+    [dir="rtl"] .nav {
+      direction: rtl
+    }
+
+    [dir="rtl"] .ministry-logo-link {
+      padding: 4px 12px 4px 0;
+      border-left: 0;
+      border-right: 1px solid rgba(255, 255, 255, .24)
+    }
+
+    .nav button,
+    .lang-button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 13px;
+      background: transparent;
+      color: #fff;
+      font-weight: 650;
+      font-size: 13px
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: rgba(255, 255, 255, .14);
+      color: #fff
+    }
+
+    .lang-button {
+      border: 1px solid var(--line);
+      background: #fff
+    }
+
+    .page {
+      display: none;
+      min-height: calc(100vh - 150px);
+      padding: 38px 0 55px
+    }
+
+    .page.active {
+      display: block
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 42px;
+      padding: 30px 0 46px
+    }
+
+    .eyebrow {
+      color: #8a7134;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .hero h1 {
+      max-width: 620px;
+      margin: 13px 0;
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+      color: var(--green)
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: #637168;
+      font-size: 17px
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 340px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #e7ebdf;
+      box-shadow: var(--shadow)
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover
+    }
+
+    .hero-image:after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(13, 42, 31, .7))
+    }
+
+    .image-caption {
+      position: absolute;
+      z-index: 1;
+      bottom: 22px;
+      left: 24px;
+      color: white
+    }
+
+    .image-caption strong,
+    .image-caption span {
+      display: block
+    }
+
+    .image-caption span {
+      font-size: 13px;
+      opacity: .86
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 17px;
+      background: var(--green);
+      color: white;
+      font-weight: 750;
+      box-shadow: 0 8px 18px #174b3a20
+    }
+
+    .btn:hover {
+      background: #103b2d
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--green);
+      border: 1px solid var(--line);
+      box-shadow: none
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px
+    }
+
+    .section-heading {
+      margin-bottom: 20px
+    }
+
+    .section-heading h2,
+    .page-heading h1 {
+      margin: 5px 0;
+      color: var(--green);
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15
+    }
+
+    .section-heading p,
+    .page-heading p {
+      color: var(--muted)
+    }
+
+    .about {
+      padding: 30px 32px;
+      margin: 10px 0 42px;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: var(--shadow)
+    }
+
+    .about p {
+      max-width: 800px;
+      color: #5f6d64
+    }
+
+    .login-wrap {
+      max-width: 540px;
+      margin: 16px auto
+    }
+
+    .login-card,
+    .panel {
+      padding: 25px;
+      background: white;
+      border: 1px solid #edf0eb;
+      border-radius: 18px;
+      box-shadow: var(--shadow)
+    }
+
+    .login-card h1 {
+      margin: 4px 0 8px;
+      color: var(--green);
+      font-size: 30px
+    }
+
+    .login-card>p {
+      color: var(--muted)
+    }
+
+    .account-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px
+    }
+
+    .account-option {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      text-align: start;
+      color: var(--ink)
+    }
+
+    .account-option:hover {
+      border-color: var(--gold);
+      background: #fcfbf7
+    }
+
+    .account-option strong,
+    .account-option small {
+      display: block
+    }
+
+    .account-option small {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 13px 0
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 13px
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #dfe5df;
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fff;
+      color: var(--ink);
+      outline: none
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px #174b3a15
+    }
+
+    .error {
+      min-height: 20px;
+      color: #a43f42;
+      font-size: 13px
+    }
+
+    .hint,
+    .notice {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #f5f3eb;
+      color: #667269;
+      font-size: 12px
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .metric {
+      padding: 17px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px
+    }
+
+    .metric small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .metric strong {
+      display: block;
+      margin: 6px 0;
+      color: var(--green);
+      font-size: 27px
+    }
+
+    .metric p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .panel h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: var(--green)
+    }
+
+    .panel>p {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .barrow {
+      display: grid;
+      grid-template-columns: minmax(100px, 170px) 1fr 32px;
+      gap: 9px;
+      align-items: center;
+      margin: 13px 0
+    }
+
+    .barrow label {
+      font-size: 11px;
+      overflow-wrap: anywhere
+    }
+
+    .track {
+      height: 9px;
+      border-radius: 20px;
+      background: #edf0eb;
+      overflow: hidden
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--gold), var(--green))
+    }
+
+    .teacher-summary-list,
+    .teacher-evaluation-details,
+    .comment-list {
+      display: grid;
+      gap: 9px
+    }
+
+    .teacher-summary-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+      text-align: start
+    }
+
+    .teacher-summary-button:hover,
+    .teacher-summary-button.selected {
+      border-color: var(--green);
+      background: #f4f7f3
+    }
+
+    .teacher-summary-button strong,
+    .teacher-summary-button small {
+      display: block
+    }
+
+    .teacher-summary-button small {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .teacher-summary-count {
+      min-width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      padding: 0 8px;
+      border-radius: 99px;
+      background: #f5f0e2;
+      color: var(--green);
+      font-weight: 800
+    }
+
+    .evaluation-detail-card {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff
+    }
+
+    .evaluation-detail-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px
+    }
+
+    .evaluation-detail-head strong {
+      color: var(--green)
+    }
+
+    .evaluation-detail-head small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .evaluation-score-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .evaluation-score-chip {
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--ivory);
+      font-size: 10px
+    }
+
+    .evaluation-comment {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 12px
+    }
+
+    .comment {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f7f8f4;
+      font-size: 12px
+    }
+
+    .comment small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted)
+    }
+
+    .empty {
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .rating-grid {
+      display: grid;
+      gap: 9px
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px
+    }
+
+    .star {
+      border: 0;
+      background: transparent;
+      color: #c6cabe;
+      font-size: 25px;
+      padding: 0 2px
+    }
+
+    .star.selected {
+      color: #c29837
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px
+    }
+
+    .teacher-pick {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      text-align: start
+    }
+
+    .teacher-pick.selected {
+      border-color: var(--green);
+      background: #f2f6f2
+    }
+
+    .footer {
+      padding: 22px 0;
+      background: #fff;
+      border-top: 1px solid var(--line)
+    }
+
+    .footer-inner {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .footer-note i {
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      margin-inline-end: 8px;
+      vertical-align: middle;
+      background: var(--gold)
+    }
+
+    .footer-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    @media(max-width:760px) {
+      .topbar-inner {
+        width: calc(100% - 28px);
+        padding: 10px 0;
+        flex-wrap: wrap
+      }
+
+      .header-actions {
+        flex: 1;
+        justify-content: flex-end
+      }
+
+      .ministry-logo-link img {
+        width: min(160px, 34vw);
+        max-height: 48px
+      }
+
+      .ministry-logo-link {
+        padding-left: 8px
+      }
+
+      [dir="rtl"] .ministry-logo-link {
+        padding-right: 8px
+      }
+
+      .nav {
+        order: 2;
+        width: 100%;
+        justify-content: space-between
+      }
+
+      .nav button {
+        padding: 8px 7px;
+        font-size: 11px
+      }
+
+      .wrap {
+        width: calc(100% - 28px)
+      }
+
+      .page {
+        padding: 24px 0 36px
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 23px;
+        padding-top: 12px
+      }
+
+      .hero-image {
+        min-height: 260px
+      }
+
+      .about {
+        padding: 22px
+      }
+
+      .page-heading {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr
+      }
+
+      .account-options {
+        grid-template-columns: 1fr
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .barrow {
+        grid-template-columns: minmax(85px, 130px) 1fr 28px
+      }
+    }
+
+    @media(max-width:380px) {
+      .metrics {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .brand-copy strong {
+        font-size: 13px
+      }
+
+      .brand-copy small {
+        font-size: 9px
+      }
+    }
+
   </style>
 </head>
+
 <body>
   <header class="topbar">
-    <a class="brand" href="#" id="brandHome" aria-label="ClassVoice home">
-      <img alt="Middle East College logo" src="data:image/png;base64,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"> 
-      <span class="brand-copy"><strong>ClassVoice</strong><small>Teacher Evaluation System</small></span>
-    </a>
-    <nav class="nav" id="mainNav" hidden>
-      <button type="button" data-role="student" data-view="feedback">Rate a teacher</button>
-      <button type="button" data-role="admin" data-view="results">Dashboard</button>
-      <button type="button" class="logout" id="logoutButton">Log out</button>
-    </nav>
+    <div class="topbar-inner"><a class="brand" href="#" id="brandHome"><span class="emblem"><img src="https://mbn-edu.om/static/img/logo.png" alt="Musa bin Nusair School logo" loading="eager"></span><span class="brand-copy"><strong data-i18n="school">Musa bin Nusair School</strong><small data-i18n="ministry">Ministry of Education – Sultanate of Oman</small></span></a>
+      <div class="header-actions">
+        <nav class="nav" id="mainNav" hidden><button type="button" data-role="student" data-view="feedback" data-i18n="navRate">Rate a teacher</button><button type="button" data-role="admin" data-view="results" data-i18n="navDashboard">Results dashboard</button><button type="button" class="logout" id="logoutButton" data-i18n="logout">Log out</button></nav><a class="ministry-logo-link" href="https://home.moe.gov.om/" target="_blank" rel="noopener noreferrer" aria-label="Oman Ministry of Education"><img src="https://home.moe.gov.om/images/cache/204x65/a81a5ae3df1077197692976411cb3d5de7536b9b.webp" alt="Ministry of Education, Sultanate of Oman" loading="eager"></a>
+      </div>
+    </div>
   </header>
   <main class="wrap">
     <section class="page active" id="loginPage">
-      <div class="login-card">
-        <div class="login-intro">
-          <a class="brand" href="#" aria-hidden="true">
-            <img alt="" src="data:image/png;base64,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">
-            <span class="brand-copy"><strong>ClassVoice</strong><small>Teacher Evaluation System</small></span>
-          </a>
-          <h2>Welcome to ClassVoice.</h2>
-          <p>A simple way for students to share lesson feedback and support better learning.</p>
+      <div class="hero">
+        <div><span class="eyebrow" data-i18n="welcome">Welcome to our learning platform</span>
+          <h1 data-i18n="heroTitle">Your feedback builds<br>better learning.</h1>
+          <p data-i18n="heroDesc">A school platform to share lesson feedback, support constructive dialogue, and strengthen learning.</p>
+          <div class="hero-actions"><button class="btn" type="button" data-action="login" data-i18n="getStarted">Get started</button></div>
         </div>
-        <form class="login-form" id="loginForm">
-          <div id="roleSelection">
-            <h2>Choose account type</h2>
-            <p class="sub">Select how you are signing in.</p>
-            <div class="account-type-choices" role="group" aria-label="Choose account type">
-              <button class="account-type-choice" type="button" data-account-type="student"><span class="role-choice-icon" aria-hidden="true">S</span><span class="role-choice-copy"><strong>Student Login</strong><small>Log in, then go straight to teacher evaluation.</small></span><span class="role-choice-arrow" aria-hidden="true">→</span></button>
-              <button class="account-type-choice" type="button" data-account-type="admin"><span class="role-choice-icon" aria-hidden="true">A</span><span class="role-choice-copy"><strong>Admin Login</strong><small>Open the dashboard, statistics, and evaluations.</small></span><span class="role-choice-arrow" aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div id="credentialsFields" hidden>
-            <button class="login-back" id="changeAccountType" type="button">← Change account type</button>
-            <h2 id="loginHeading">Student login</h2>
-            <p class="sub" id="loginSubtitle">Log in, then go straight to teacher evaluation.</p>
-            <div class="field" id="studentUsernameField"><label id="usernameLabel" for="username">Full name</label><input id="username" autocomplete="name" placeholder="Enter your full name" required></div>
-            <div class="field" id="studentCodeField"><label for="studentCode">Student code</label><input id="studentCode" autocomplete="username" maxlength="8" minlength="8" autocapitalize="characters" spellcheck="false" placeholder="A1B2C3D4" required></div>
-            <div class="field"><label id="accessCodeLabel" for="accessCode">4-digit PIN</label><input id="accessCode" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="Enter your 4-digit PIN" required></div>
-            <div class="field" id="activationField" hidden><p class="hint">Create your personal 4-digit PIN using your registered name and student code.</p><input id="activationCode" type="hidden" value=""></div>
-            <p class="hint" id="accountHint">Use your registered full name, student code, and PIN.</p>
-            <button class="login-back" id="toggleActivation" type="button" hidden>First time here? Create your PIN</button>
-            <div class="success-box" id="generatedPinPanel" hidden style="margin-top:14px;padding:18px;text-align:center"><h3>Your new student PIN</h3><p>Copy and keep this PIN safe. It will only be shown once.</p><div id="generatedPin" style="font-size:30px;letter-spacing:8px;font-weight:800;color:#18366b;margin:12px 0"></div><button class="btn" id="copyGeneratedPin" type="button">Copy PIN</button><p id="copyPinStatus" class="hint" style="margin:10px 0 0"></p></div>
-          </div>
-          <p class="error" id="loginError" role="alert"></p>
-          <button class="btn full" id="loginSubmit" type="submit" hidden>Continue to evaluation <span aria-hidden="true">→</span></button>
-          <p class="notice small-note"><span class="dot"></span>Secure sign-in and evaluation records are handled by the connected database.</p>
-        </form>
+        <div class="hero-image"><img src="https://mbn-edu.om/static/img/gallery/science_lab.png" alt="Students working in the school science lab">
+          <div class="image-caption"><strong data-i18n="photoTitle">A supportive learning environment</strong><span data-i18n="photoDesc">Together, we create more inspiring learning</span></div>
+        </div>
+      </div>
+      <section class="about"><span class="eyebrow" data-i18n="aboutSchool">About the school</span>
+        <h2 data-i18n="aboutTitle">A place to learn and grow</h2>
+        <p data-i18n="aboutDesc">Musa bin Nusair School values partnership between students and teachers. This platform helps strengthen lessons and support student learning.</p>
+      </section>
+      <div class="login-wrap" id="loginArea">
+        <div class="login-card"><span class="eyebrow" data-i18n="secureAccess">Secure school access</span>
+          <h1 data-i18n="chooseTitle">Choose account type</h1>
+          <p data-i18n="chooseSubtitle">Select how you would like to sign in.</p>
+          <div class="account-options" id="roleSelection"><button class="account-option" type="button" data-account-type="student"><strong data-i18n="studentLogin">Student login</strong><small data-i18n="studentLoginDesc">Sign in to evaluate a lesson.</small></button><button class="account-option" type="button" data-account-type="admin"><strong data-i18n="adminLogin">Administration login</strong><small data-i18n="adminLoginDesc">View results and evaluations.</small></button></div>
+          <form id="loginForm" hidden><button class="btn secondary" type="button" id="changeAccountType" data-i18n="changeAccount">← Change account type</button>
+            <div class="field" id="studentUsernameField"><label id="usernameLabel" for="username" data-i18n="fullName">Full name</label><input id="username" autocomplete="name" required></div>
+            <div class="field" id="studentCodeField"><label for="studentCode" data-i18n="studentCode">Student ID</label><input id="studentCode" autocomplete="off" placeholder="Aa123456"></div>
+            <div class="field" id="accessField"><label for="accessCode" id="accessLabel" data-i18n="pinLabel">4-digit PIN</label><input id="accessCode" required autocomplete="current-password"></div>
+            <p class="hint" id="loginHint" data-i18n="studentHint">Students can create a PIN using their registered name and student ID.</p>
+            <p class="error" id="loginError" role="alert"></p><button class="btn" id="loginSubmit" type="submit" data-i18n="loginButton">Sign in</button><button class="btn secondary" id="toggleActivation" type="button" data-i18n="createPin">First time? Create your PIN</button>
+            <div class="field" id="activationField" hidden><label for="activationCode" data-i18n="activationCode">Activation code (if required)</label><input id="activationCode" autocomplete="off"></div>
+          </form>
+        </div>
       </div>
     </section>
-
-    <section class="page" id="homePage">
-      <section class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">Middle East College · ClassVoice</span>
-          <h1>Student feedback<br><span>made simple.</span></h1>
-          <p>Choose a teacher, rate the lesson, and view the results. Your name is not requested on the evaluation form.</p>
-          <div class="hero-actions"><button class="btn" type="button" data-view="feedback">Start a teacher evaluation <span aria-hidden="true">→</span></button><button class="btn secondary" type="button" data-view="results">View demo results</button></div>
-          <div class="hero-proof"><span>✓ Three easy steps</span><span>◉ Demo only</span></div>
-        </div>
-        <div class="hero-art" aria-label="Books and graduation cap illustration"><div class="book-stack"><div class="book one"></div><div class="book two"></div><div class="cap"></div><div class="tassel"></div></div><span class="art-label">Listen · Learn · Improve</span></div>
-      </section>
-      <section class="steps">
-        <div class="steps-head"><span class="eyebrow">How it works</span><h2>Three steps from feedback to results</h2></div>
-        <div class="step-grid">
-          <article class="step-card"><span class="step-num">1</span><div><h3>Choose a teacher</h3><p>Select a teacher and subject.</p></div></article>
-          <article class="step-card"><span class="step-num">2</span><div><h3>Rate the lesson</h3><p>Give stars for six clear criteria.</p></div></article>
-          <article class="step-card"><span class="step-num">3</span><div><h3>View the results</h3><p>See a simple summary of demo feedback.</p></div></article>
-        </div>
-        <p class="notice" style="margin-top:14px"><span class="dot"></span>Prototype only. Do not enter real personal or school information.</p>
-      </section>
-    </section>
-
     <section class="page" id="feedbackPage">
-      <div class="page-heading"><div><span class="eyebrow">Simple teacher evaluation</span><h1>Evaluate a teacher</h1><p>Choose a teacher, rate each part of the lesson, and submit your feedback.</p></div><div class="privacy-pill">✓ Your student identity is securely recorded</div></div>
-      <form class="form-card" id="evaluationForm">
-        <div class="step-title"><span class="step-num">1</span><div><h3>Choose a teacher</h3><p>Select one teacher card. The subject is shown on each card.</p></div></div>
-        <div class="teacher-grid" id="teacherGrid" role="group" aria-label="Choose a teacher"></div>
-        <div class="step-title"><span class="step-num">2</span><div><h3>Rate the lesson</h3><p>Select 1 to 5 stars for each item. 5 means excellent.</p></div></div>
-        <div class="criteria-box" id="criteriaBox"></div>
-        <div class="step-title"><span class="step-num">3</span><div><h3>Optional comment</h3><p>Share one constructive suggestion if you wish.</p></div></div>
-        <div class="field comment-field"><textarea id="comment" maxlength="500" rows="3" placeholder="What went well? What could be better?"></textarea><small class="muted">Up to 500 characters. Do not include personal information.</small></div>
-        <p class="error" id="evaluationError" role="alert"></p>
-        <div class="submit-row"><small>◉ Your name is not requested.</small><button class="btn" type="submit">Submit evaluation <span aria-hidden="true">→</span></button></div>
-        <p class="notice"><span class="dot"></span>Your evaluation is securely saved to the school database.</p>
-      </form>
-      <div class="success-box" id="successBox" hidden><span class="success-symbol">✓</span><span class="eyebrow">Step complete</span><h2>Thank you for your feedback.</h2><p id="successMessage">Your evaluation has been saved successfully.</p><div class="success-actions"><button class="btn" type="button" id="anotherButton">Evaluate another teacher</button></div></div>
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="simpleEvaluation">Lesson evaluation</span>
+          <h1 data-i18n="evaluateTitle">Evaluate a lesson</h1>
+          <p data-i18n="evaluateDesc">Choose a teacher, rate the lesson, and submit your feedback.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <form id="evaluationForm">
+          <h3 data-i18n="chooseTeacher">Choose a teacher</h3>
+          <div class="teacher-grid" id="teacherCards"></div>
+          <h3 style="margin-top:24px" data-i18n="rateCriteria">Rate the lesson</h3>
+          <div class="rating-grid" id="criteriaList"></div>
+          <div class="field"><label for="comment" data-i18n="optionalComment">Optional comment</label><textarea id="comment" maxlength="500" rows="3" data-i18n-placeholder="commentPlaceholder"></textarea></div>
+          <p class="error" id="evaluationError" role="alert"></p><button class="btn" type="submit" data-i18n="submitEvaluation">Submit evaluation</button>
+        </form>
+        <div id="successBox" hidden>
+          <h2 data-i18n="thankYou">Thank you</h2>
+          <p id="successMessage"></p><button class="btn" type="button" id="anotherButton" data-i18n="anotherEvaluation">Evaluate another teacher</button>
+        </div>
+      </div>
     </section>
-
     <section class="page" id="resultsPage">
-      <div class="page-heading"><div><span class="eyebrow">Education insights</span><h1>Results dashboard</h1><p>Live evaluation records from the school database.</p></div><button class="btn secondary" type="button" id="refreshResults">Refresh data</button></div>
-      <p class="notice"><span class="dot"></span>Only submitted database records are displayed. Student PINs and session tokens are never shown.</p>
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="schoolInsights">School insights</span>
+          <h1 data-i18n="dashboardTitle">Results dashboard</h1>
+          <p data-i18n="liveResults">Evaluation records from the school database.</p>
+        </div><button class="btn secondary" type="button" id="refreshResults" data-i18n="refresh">Refresh data</button>
+      </div>
+      <p class="notice" data-i18n="resultsPrivacy">Submitted evaluations only. Student PINs and session tokens are never displayed.</p>
       <div class="metrics" id="metrics"></div>
       <div class="results-grid">
-        <section class="panel"><h3>Average ratings by criterion</h3><p>Calculated from submitted evaluations.</p><div id="criterionBars"></div></section>
-        <section class="panel"><h3>Teacher overview</h3><p>Evaluation totals by teacher.</p><div id="surveyBars"></div></section>
-        <section class="panel" style="grid-column:1/-1"><h3>Recent feedback</h3><p>Latest submitted comments.</p><div class="comment-list" id="commentList"></div></section>
+        <section class="panel">
+          <h3 data-i18n="averageCriteria">Average rating by criterion</h3>
+          <p data-i18n="fromSubmissions">Calculated from submitted evaluations.</p>
+          <div id="criterionBars"></div>
+        </section>
+        <section class="panel">
+          <h3 data-i18n="teacherOverview">Teacher summary</h3>
+          <p data-i18n="teacherTotals">Select a teacher to view student names and evaluation details.</p>
+          <div id="surveyBars" class="teacher-summary-list"></div>
+          <div id="teacherEvaluationDetails" class="teacher-evaluation-details" aria-live="polite"></div>
+        </section>
+        <section class="panel" style="grid-column:1/-1">
+          <h3 data-i18n="recentFeedback">Recent feedback</h3>
+          <p data-i18n="latestComments">Latest submitted comments.</p>
+          <div class="comment-list" id="commentList"></div>
+        </section>
       </div>
-      <p class="privacy-foot">Dashboard access is restricted to authorized administrators.</p>
+      <p class="hint" data-i18n="adminOnly">Dashboard access is restricted to authorized administrators.</p>
     </section>
   </main>
   <footer class="footer">
-    <a class="brand" href="#" id="footerHome"><img alt="Middle East College logo" src="data:image/png;base64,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"><span class="brand-copy"><strong>ClassVoice</strong><small>Teacher Evaluation System</small></span></a>
-    <span>ClassVoice — a space to learn, reflect, and improve.</span><span>Sultanate of Oman</span>
+    <div class="footer-inner"><a class="brand" href="#" id="footerHome"><span class="emblem"><img src="https://mbn-edu.om/static/img/logo.png" alt="Musa bin Nusair School logo" loading="lazy"></span><span class="brand-copy"><strong data-i18n="school">Musa bin Nusair School</strong><small data-i18n="ministry">Ministry of Education – Sultanate of Oman</small></span></a>
+      <div class="footer-tools"><div class="footer-note"><i></i><span data-i18n="footerLine">Learn, reflect, and grow.</span></div><button class="lang-button" id="languageToggle" type="button">العربية</button></div>
+    </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (() => {
-      "use strict";
-      const SUPABASE_URL = "https://ttfolpeaggkxxbeapnfj.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_s2iz6TSCztDeFXeVPAxzjQ_983iXLTN";
-      const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      const $ = id => document.getElementById(id);
-      const pages = {login:$('loginPage'),home:$('homePage'),feedback:$('feedbackPage'),results:$('resultsPage')};
-      const nav = $('mainNav');
-      let selectedAccountType = '';
-      let studentLoginMode = 'login';
-      let generatedStudentPin = ''; 
-      let role = '';
-      let adminSession = null;
-      let studentSessionToken = sessionStorage.getItem('classvoice-student-session') || '';
-      let studentName = sessionStorage.getItem('classvoice-student-name') || '';
-      let studentCode = sessionStorage.getItem('classvoice-student-code') || '';
-      let teachers = [];
-      let criteria = [];
-      let selectedTeacher = '';
-      let ratings = {};
-      let isSubmitting = false;
+      'use strict';
+      const SUPABASE_URL = 'https://ttfolpeaggkxxbeapnfj.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_s2iz6TSCztDeFXeVPAxzjQ_983iXLTN';
+      const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY),
+        $ = id => document.getElementById(id);
+      const words = {
+        en: {
+          school: 'Musa bin Nusair School',
+          ministry: 'Ministry of Education – Sultanate of Oman',
+          navRate: 'Rate a teacher',
+          navDashboard: 'Results dashboard',
+          logout: 'Log out',
+          welcome: 'Welcome to our learning platform',
+          heroTitle: 'Your feedback builds<br>better learning.',
+          heroDesc: 'A school platform to share lesson feedback, support constructive dialogue, and strengthen learning.',
+          getStarted: 'Get started',
+          photoTitle: 'A supportive learning environment',
+          photoDesc: 'Together, we create more inspiring learning',
+          aboutSchool: 'About the school',
+          aboutTitle: 'A place to learn and grow',
+          aboutDesc: 'Musa bin Nusair School values partnership between students and teachers. This platform helps strengthen lessons and support student learning.',
+          secureAccess: 'Secure school access',
+          chooseTitle: 'Choose account type',
+          chooseSubtitle: 'Select how you would like to sign in.',
+          studentLogin: 'Student login',
+          studentLoginDesc: 'Sign in to evaluate a lesson.',
+          adminLogin: 'Administration login',
+          adminLoginDesc: 'View results and evaluations.',
+          changeAccount: '← Change account type',
+          fullName: 'Full name',
+          adminEmail: 'Administrator email',
+          password: 'Password',
+          studentCode: 'Student ID',
+          pinLabel: '4-digit PIN',
+          studentHint: 'Use your registered full name and 8-character student ID. Create your 4-digit PIN only once.',
+          loginButton: 'Sign in',
+          createPin: 'First time? Create your PIN',
+          activationCode: 'Activation code (if required)',
+          simpleEvaluation: 'Lesson evaluation',
+          evaluateTitle: 'Evaluate a lesson',
+          evaluateDesc: 'Choose a teacher, rate the lesson, and submit your feedback.',
+          chooseTeacher: 'Choose a teacher',
+          rateCriteria: 'Rate the lesson',
+          optionalComment: 'Optional comment',
+          commentPlaceholder: 'What went well? What could be better?',
+          submitEvaluation: 'Submit evaluation',
+          thankYou: 'Thank you',
+          anotherEvaluation: 'Evaluate another teacher',
+          schoolInsights: 'School insights',
+          dashboardTitle: 'Results dashboard',
+          liveResults: 'Evaluation records from the school database.',
+          refresh: 'Refresh data',
+          resultsPrivacy: 'Submitted evaluations only. Student PINs and session tokens are never displayed.',
+          averageCriteria: 'Average rating by criterion',
+          fromSubmissions: 'Calculated from submitted evaluations.',
+          teacherOverview: 'Teacher summary',
+          teacherTotals: 'Select a teacher to view student names and evaluation details.',
+          clickDetails: 'Select to view evaluations',
+          evaluation: 'evaluation',
+          evaluations: 'evaluations',
+          studentUnknown: 'Unknown student',
+          evaluationDate: 'Evaluation date',
+          noTeacherEvaluations: 'No evaluations are recorded for this teacher yet.',
+          noScores: 'No score details found.',
+          recentFeedback: 'Recent feedback',
+          latestComments: 'Latest submitted comments.',
+          adminOnly: 'Dashboard access is restricted to authorized administrators.',
+          footerLine: 'Learn, reflect, and grow.',
+          noTeachers: 'No teacher records found.',
+          noCriteria: 'No evaluation criteria found.',
+          noComments: 'No written comments have been submitted.',
+          loading: 'Loading records…',
+          dashboardError: 'Unable to load results: ',
+          dateLocale: 'en-GB',
+          teacher: 'Teacher',
+          student: 'Student',
+          saved: 'Your evaluation has been saved.',
+          loginFailed: 'Sign-in failed. Check your details and try again.',
+          credentials: 'Please enter your name and student ID.',
+          selectTeacher: 'Choose a teacher before submitting.',
+          rateAll: 'Please rate every criterion.',
+          adminError: 'This account is not authorized for administration.',
+          createPinDone: 'PIN creation did not return a PIN. Please try again.',
+          pinCreated: 'Your new PIN is:',
+          pinSaveWarning: 'Save it somewhere safe. It will only be shown once.',
+          unknownError: 'Something went wrong. Please try again.'
+        },
+        ar: {
+          school: 'مدرسة موسى بن نصير',
+          ministry: 'وزارة التربية والتعليم – سلطنة عُمان',
+          navRate: 'تقييم معلم',
+          navDashboard: 'لوحة النتائج',
+          logout: 'تسجيل الخروج',
+          welcome: 'مرحبًا بكم في منصتنا التعليمية',
+          heroTitle: 'رأيكم يصنع<br>تعلمًا أفضل.',
+          heroDesc: 'منصة مدرسية لمشاركة الرأي حول الدروس وتشجيع الحوار البنّاء ودعم التعلم.',
+          getStarted: 'ابدأ الآن',
+          photoTitle: 'بيئة تعليمية داعمة',
+          photoDesc: 'معًا نبني تجربة تعلم أكثر إلهامًا',
+          aboutSchool: 'عن المدرسة',
+          aboutTitle: 'مساحة للتعلم والنمو',
+          aboutDesc: 'تؤمن مدرسة موسى بن نصير بأهمية الشراكة بين الطلبة والمعلمين. تساعد هذه المنصة على تطوير الدروس ودعم تعلم الطلبة.',
+          secureAccess: 'دخول مدرسي آمن',
+          chooseTitle: 'اختر نوع الحساب',
+          chooseSubtitle: 'حدد طريقة تسجيل الدخول.',
+          studentLogin: 'دخول الطالب',
+          studentLoginDesc: 'سجّل الدخول لتقييم الدرس.',
+          adminLogin: 'دخول الإدارة',
+          adminLoginDesc: 'عرض النتائج والتقييمات.',
+          changeAccount: '← تغيير نوع الحساب',
+          fullName: 'الاسم الكامل',
+          adminEmail: 'البريد الإلكتروني للإدارة',
+          password: 'كلمة المرور',
+          studentCode: 'الرقم التعريفي للطالب',
+          pinLabel: 'الرقم السري (٤ أرقام)',
+          studentHint: 'أدخل الاسم الكامل والرقم التعريفي المسجل المكوّن من ٨ أحرف أو أرقام. أنشئ الرقم السري مرة واحدة فقط.',
+          loginButton: 'تسجيل الدخول',
+          createPin: 'أول مرة؟ أنشئ رقمك السري',
+          activationCode: 'رمز التفعيل (إن طُلب)',
+          simpleEvaluation: 'تقييم الدرس',
+          evaluateTitle: 'قيّم الدرس',
+          evaluateDesc: 'اختر معلمًا وقيّم الدرس ثم أرسل رأيك.',
+          chooseTeacher: 'اختر المعلم',
+          rateCriteria: 'قيّم الدرس',
+          optionalComment: 'تعليق اختياري',
+          commentPlaceholder: 'ما الذي سار جيدًا؟ وما الذي يمكن تحسينه؟',
+          submitEvaluation: 'إرسال التقييم',
+          thankYou: 'شكرًا لمشاركتك',
+          anotherEvaluation: 'تقييم معلم آخر',
+          schoolInsights: 'مؤشرات المدرسة',
+          dashboardTitle: 'لوحة النتائج',
+          liveResults: 'سجلات التقييم من قاعدة بيانات المدرسة.',
+          refresh: 'تحديث البيانات',
+          resultsPrivacy: 'تُعرض التقييمات المرسلة فقط. لا تظهر الأرقام السرية أو رموز الجلسات.',
+          averageCriteria: 'متوسط التقييم حسب البند',
+          fromSubmissions: 'محسوب من التقييمات المرسلة.',
+          teacherOverview: 'ملخص المعلمين',
+          teacherTotals: 'اختر اسم المعلم لعرض أسماء الطلبة وتفاصيل التقييم.',
+          clickDetails: 'اضغط لعرض التقييمات',
+          evaluation: 'تقييم',
+          evaluations: 'تقييمات',
+          studentUnknown: 'طالب غير معروف',
+          evaluationDate: 'تاريخ التقييم',
+          noTeacherEvaluations: 'لا توجد تقييمات مسجلة لهذا المعلم بعد.',
+          noScores: 'لا توجد درجات لهذا التقييم.',
+          recentFeedback: 'أحدث الملاحظات',
+          latestComments: 'آخر التعليقات المرسلة.',
+          adminOnly: 'الوصول إلى لوحة النتائج مخصص للمسؤولين المخولين.',
+          footerLine: 'نتعلم، نتأمل، ونتطور.',
+          noTeachers: 'لم يتم العثور على سجلات معلمين.',
+          noCriteria: 'لم يتم العثور على بنود تقييم.',
+          noComments: 'لا توجد تعليقات مكتوبة حتى الآن.',
+          loading: 'جارٍ تحميل السجلات…',
+          dashboardError: 'تعذر تحميل النتائج: ',
+          dateLocale: 'ar-OM',
+          teacher: 'المعلم',
+          student: 'الطالب',
+          saved: 'تم حفظ تقييمك بنجاح.',
+          loginFailed: 'تعذر تسجيل الدخول. تحقق من البيانات وحاول مجددًا.',
+          credentials: 'يرجى إدخال الاسم والرقم التعريفي.',
+          selectTeacher: 'اختر معلمًا قبل الإرسال.',
+          rateAll: 'يرجى تقييم جميع البنود.',
+          adminError: 'هذا الحساب غير مخوّل لدخول الإدارة.',
+          createPinDone: 'لم يتم استلام الرقم السري. يرجى المحاولة مرة أخرى.',
+          pinCreated: 'الرقم السري الجديد هو:',
+          pinSaveWarning: 'احفظه في مكان آمن، فلن يظهر مرة أخرى.',
+          unknownError: 'حدث خطأ. يرجى المحاولة مجددًا.'
+        }
+      };
+      let lang = localStorage.getItem('mbn-language-v2') || 'en',
+        role = '',
+        accountType = '',
+        studentToken = sessionStorage.getItem('classvoice-student-session') || '',
+        studentName = sessionStorage.getItem('classvoice-student-name') || '',
+        selectedTeacher = '',
+        ratings = {},
+        teachers = [],
+        criteria = [],
+        dashboardData = null,
+        selectedSummaryTeacher = '';
+      const t = k => words[lang][k] || words.en[k] || k;
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      } [c]));
 
-      function message(id, text, isError=true) {
-        const el = $(id); if (!el) return;
-        el.textContent = text || '';
-        if (isError) el.style.color = '#ae3e4b';
+      function applyLanguage() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.body.dir = document.documentElement.dir;
+        document.title = lang === 'ar' ? 'مدرسة موسى بن نصير | تقييم الدروس' : 'Musa bin Nusair School | Lesson Feedback';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (t(key)) el.innerHTML = t(key)
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.placeholder = t(el.dataset.i18nPlaceholder));
+        $('languageToggle').textContent = lang === 'ar' ? 'English' : 'العربية';
+        if (accountType) {
+          $('usernameLabel').textContent = accountType === 'admin' ? t('adminEmail') : t('fullName');
+          $('accessLabel').textContent = accountType === 'admin' ? t('password') : t('pinLabel');
+        }
+        if (teachers.length) renderTeacherCards();
+        if (criteria.length) renderCriteria();
+        if (dashboardData) renderTeacherSummary()
       }
-      function escapeHtml(value) {
-        return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+      function show(view) {
+        if (view === 'results' && role !== 'admin') view = role === 'student' ? 'feedback' : 'login';
+        if (view === 'feedback' && role !== 'student') view = role === 'admin' ? 'results' : 'login';
+        const map = {
+          login: 'loginPage',
+          feedback: 'feedbackPage',
+          results: 'resultsPage'
+        };
+        document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === map[view]));
+        $('mainNav').hidden = view === 'login';
+        $('mainNav').querySelectorAll('[data-role]').forEach(b => b.hidden = b.dataset.role !== role);
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        })
       }
-      function show(name) {
-        if (name === 'results' && role !== 'admin') name = role === 'student' ? 'feedback' : 'login';
-        if (name === 'feedback' && role !== 'student') name = role === 'admin' ? 'results' : 'login';
-        if (name === 'home') name = role === 'student' ? 'feedback' : role === 'admin' ? 'results' : 'login';
-        Object.entries(pages).forEach(([key,node]) => node.classList.toggle('active', key === name));
-        nav.hidden = name === 'login';
-        nav.querySelectorAll('[data-role]').forEach(button => { button.hidden = button.dataset.role !== role; });
-        window.scrollTo({top:0,behavior:'smooth'});
-      }
-      function resetLoginSelection() {
-        selectedAccountType = '';
-        $('roleSelection').hidden = false; $('credentialsFields').hidden = true; $('loginSubmit').hidden = true;
-        $('username').value = ''; $('studentCode').value = ''; $('accessCode').value = ''; $('activationCode').value = '';
-        $('activationField').hidden = true; $('toggleActivation').hidden = true; $('generatedPinPanel').hidden = true; studentLoginMode = 'login'; generatedStudentPin = '';
+
+      function loginMode(type) {
+        accountType = type;
+        $('roleSelection').hidden = true;
+        $('loginForm').hidden = false;
+        $('studentUsernameField').hidden = false;
+        $('studentCodeField').hidden = type !== 'student';
+        $('studentCode').required = type === 'student';
+        $('usernameLabel').textContent = type === 'admin' ? t('adminEmail') : t('fullName');
+        $('username').type = type === 'admin' ? 'email' : 'text';
+        $('username').autocomplete = type === 'admin' ? 'username' : 'name';
+        $('accessLabel').textContent = type === 'admin' ? t('password') : t('pinLabel');
+        $('accessCode').type = 'password';
+        $('accessCode').inputMode = type === 'student' ? 'numeric' : 'text';
+        $('accessCode').maxLength = type === 'student' ? 4 : 128;
+        $('accessCode').required = true;
+        $('accessField').hidden = false;
+        $('loginHint').hidden = type === 'admin';
+        $('toggleActivation').hidden = type !== 'student';
+        $('activationField').hidden = true;
         $('loginError').textContent = '';
+        $('username').focus()
       }
-      function renderTeachers() {
-        $('teacherGrid').innerHTML = teachers.length ? teachers.map(t => `<button type="button" class="teacher-card ${selectedTeacher===t.id?'selected':''}" aria-pressed="${selectedTeacher===t.id}" data-teacher="${escapeHtml(t.id)}"><span class="teacher-avatar">${escapeHtml((t.name||'T').trim().charAt(0).toUpperCase())}</span><span class="teacher-name"><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.subject||'')}</small></span><span class="checkmark">${selectedTeacher===t.id?'✓':''}</span></button>`).join('') : '<p class="muted">No active teachers are currently available.</p>';
+
+      function renderTeacherCards() {
+        $('teacherCards').innerHTML = teachers.map(x => `<button class="teacher-pick${String(selectedTeacher)===String(x.id)?' selected':''}" type="button" data-teacher="${esc(x.id)}"><strong>${esc(x.name)}</strong><div class="muted">${esc(x.subject||'')}</div></button>`).join('') || `<div class="empty">${esc(t('noTeachers'))}</div>`
       }
+
       function renderCriteria() {
-        $('criteriaBox').innerHTML = criteria.map(c => `<div class="criterion"><span>${escapeHtml(c.label)}</span><div class="stars" role="group" aria-label="${escapeHtml(c.label)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star ${ratings[c.id]>=n?'on':''}" aria-label="${n} out of 5" aria-pressed="${ratings[c.id]===n}" data-criterion="${escapeHtml(c.id)}" data-score="${n}">${ratings[c.id]>=n?'★':'☆'}</button>`).join('')}</div></div>`).join('');
+        $('criteriaList').innerHTML = criteria.map(c => `<div class="rating-row"><strong>${esc(c.label)}</strong><div class="stars" role="group" aria-label="${esc(c.label)}">${[1,2,3,4,5].map(n=>`<button class="star${Number(ratings[c.id])>=n?' selected':''}" type="button" data-criterion="${esc(c.id)}" data-score="${n}" aria-label="${n} / 5">★</button>`).join('')}</div></div>`).join('') || `<div class="empty">${esc(t('noCriteria'))}</div>`
       }
       async function loadEvaluationOptions() {
-        const [teacherResult, criteriaResult] = await Promise.all([
-          supabase.from('teachers').select('id,name,subject').eq('active',true).order('name'),
-          supabase.from('evaluation_criteria').select('id,code,label').eq('active',true).order('code')
-        ]);
-        if (teacherResult.error) throw teacherResult.error;
-        if (criteriaResult.error) throw criteriaResult.error;
-        teachers = teacherResult.data || []; criteria = criteriaResult.data || [];
-        if (!teachers.some(t=>t.id===selectedTeacher)) selectedTeacher = teachers[0]?.id || '';
-        renderTeachers(); renderCriteria();
+        const [tr, cr] = await Promise.all([supabase.from('teachers').select('id,name,subject').eq('active', true).order('name'), supabase.from('evaluation_criteria').select('id,code,label').eq('active', true).order('code')]);
+        if (tr.error) throw tr.error;
+        if (cr.error) throw cr.error;
+        teachers = tr.data || [];
+        criteria = cr.data || [];
+        renderTeacherCards();
+        renderCriteria()
       }
       async function studentLogin() {
-        const fullName = $('username').value.trim();
-        const code = $('studentCode').value.trim().toUpperCase().replace(/\s+/g, '');
-        const pin = $('accessCode').value;
-        if (!fullName || !/^[A-Z0-9]{8}$/.test(code) || !/^\d{4}$/.test(pin)) {
-          message('loginError','Enter your full name, an 8-character student code using English letters and numbers, and a 4-digit PIN.'); return;
+        const name = $('username').value.trim(),
+          code = $('studentCode').value.trim(),
+          pin = $('accessCode').value;
+        if (!name || !code) {
+          $('loginError').textContent = t('credentials');
+          return
         }
-        $('loginSubmit').disabled = true; $('loginSubmit').textContent = 'Signing in…';
         try {
-          const {data,error} = await supabase.rpc('login_student',{p_full_name:fullName,p_student_code:code,p_pin:pin});
+          const {
+            data,
+            error
+          } = await supabase.rpc('login_student', {
+            p_full_name: name,
+            p_student_code: code,
+            p_pin: pin
+          });
           if (error) throw error;
           const result = Array.isArray(data) ? data[0] : data;
-          if (!result?.ok || !result.session_token) { message('loginError',result?.message || 'Invalid login details.'); return; }
-          studentSessionToken = result.session_token; studentName = result.student_name; studentCode = result.student_code;
-          sessionStorage.setItem('classvoice-student-session',studentSessionToken);
-          sessionStorage.setItem('classvoice-student-name',studentName);
-          sessionStorage.setItem('classvoice-student-code',studentCode);
+          if (!result?.ok) throw new Error(result?.message || t('loginFailed'));
+          const token = result.session_token;
+          if (!token) throw new Error(result?.message || t('loginFailed'));
+          studentToken = token;
+          studentName = result.student_name || name;
+          sessionStorage.setItem('classvoice-student-session', token);
+          sessionStorage.setItem('classvoice-student-name', name);
           role = 'student';
           await loadEvaluationOptions();
-          $('loginError').textContent = '';
-          $('evaluationForm').hidden = false; $('successBox').hidden = true;
-          show('feedback');
-        } catch (error) {
-          console.error('Student sign-in error:',error);
-          message('loginError',error.message || 'Unable to sign in. Please try again.');
-        } finally {
-          $('loginSubmit').disabled = false; $('loginSubmit').innerHTML = 'Continue to evaluation <span aria-hidden="true">→</span>';
-        }
-      }
-      async function activateStudent() {
-        const fullName = $('username').value.trim();
-        const code = $('studentCode').value.trim().toUpperCase().replace(/\s+/g, '');
-if (!fullName || !/^[A-Z0-9]{8}$/.test(code)) {
-            message('loginError','Enter your full name and an 8-character student code using English letters and numbers.'); return;
-        }
-        $('loginSubmit').disabled = true; $('loginSubmit').textContent = 'Creating PIN…';
-        try {
-          const {data,error} = await supabase.rpc('create_student_pin',{p_full_name:fullName,p_student_code:code});
-          if (error) throw error;
-          const result = Array.isArray(data) ? data[0] : data;
-          if (!result?.ok || !result.student_pin) throw new Error(result?.message || 'PIN creation failed.');
-          generatedStudentPin = result.student_pin;
-          $('generatedPin').textContent = generatedStudentPin;
-          $('generatedPinPanel').hidden = false;
-          $('loginError').textContent = '';
-          $('loginSubmit').hidden = true;
-          $('activationField').hidden = true;
-          $('toggleActivation').hidden = true;
-          $('accessCode').value = '';
-          $('copyPinStatus').textContent = 'Save this PIN before closing this screen.';
-        } catch (error) {
-          console.error('Student PIN creation error:',error);
-          message('loginError',error.message || 'Unable to create your PIN. Check your registered name and student code.');
-        } finally {
-          $('loginSubmit').disabled = false;
-          if (!$('generatedPinPanel').hidden) $('loginSubmit').hidden = true;
-          else $('loginSubmit').textContent = 'Create my PIN';
+          $('evaluationForm').hidden = false;
+          $('successBox').hidden = true;
+          show('feedback')
+        } catch (err) {
+          console.error(err);
+          $('loginError').textContent = err.message || t('loginFailed')
         }
       }
       async function adminLogin() {
-        const email = $('username').value.trim();
-        const password = $('accessCode').value;
-        if (!email || !password) { message('loginError','Enter your administrator email and password.'); return; }
-        $('loginSubmit').disabled = true; $('loginSubmit').textContent = 'Signing in…';
+        const email = $('username').value.trim(),
+          password = $('accessCode').value;
+        if (!email || !password) {
+          $('loginError').textContent = t('loginFailed');
+          return
+        }
         try {
-          const {data,error} = await supabase.auth.signInWithPassword({email,password});
+          const {
+            data,
+            error
+          } = await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
           if (error) throw error;
-          adminSession = data.session;
-          const {data:profile,error:profileError} = await supabase.from('profiles').select('role').eq('user_id',data.user.id).single();
+          const {
+            data: profile,
+            error: profileError
+          } = await supabase.from('profiles').select('role').eq('user_id', data.user.id).single();
           if (profileError) throw profileError;
           if (profile?.role !== 'admin') {
-            await supabase.auth.signOut(); adminSession = null;
-            throw new Error('This account is not authorized to access the administrator dashboard.');
+            await supabase.auth.signOut();
+            throw new Error(t('adminError'))
           }
           role = 'admin';
-          await renderResults(); show('results');
-        } catch (error) {
-          console.error('Administrator sign-in error:',error);
-          message('loginError',error.message || 'Unable to sign in. Check your email and password.');
-        } finally {
-          $('loginSubmit').disabled = false; $('loginSubmit').innerHTML = 'Open dashboard <span aria-hidden="true">→</span>';
+          await renderResults();
+          show('results')
+        } catch (err) {
+          console.error(err);
+          $('loginError').textContent = err.message || t('loginFailed')
+        }
+      }
+      async function activateStudent() {
+        try {
+          const fullName = $('username').value.trim(),
+            studentCode = $('studentCode').value.trim();
+          if (!fullName || !studentCode) throw new Error(t('credentials'));
+          const {
+            data,
+            error
+          } = await supabase.rpc('create_student_pin', {
+            p_full_name: fullName,
+            p_student_code: studentCode
+          });
+          if (error) throw error;
+          const result = Array.isArray(data) ? data[0] : data;
+          if (!result?.ok) throw new Error(result?.message || t('createPinDone'));
+          const pin = result.student_pin;
+          if (!pin) throw new Error(result?.message || t('createPinDone'));
+          alert(`${t('pinCreated')} ${pin}\n\n${t('pinSaveWarning')}`)
+        } catch (err) {
+          $('loginError').textContent = err.message || t('unknownError')
         }
       }
       async function submitEvaluation(event) {
         event.preventDefault();
-        if (role !== 'student' || !studentSessionToken) { show('login'); return; }
-        if (!selectedTeacher) { message('evaluationError','No active teacher is available.'); return; }
-        if (criteria.length === 0 || criteria.some(c => !ratings[c.id])) { message('evaluationError','Please rate every active evaluation criterion before submitting.'); return; }
-        if (isSubmitting) return;
-        isSubmitting = true;
-        const button = $('evaluationForm').querySelector('button[type="submit"]');
-        button.disabled = true; button.textContent = 'Submitting…';
+        if (!selectedTeacher) {
+          $('evaluationError').textContent = t('selectTeacher');
+          return
+        }
+        if (criteria.some(c => !ratings[c.id])) {
+          $('evaluationError').textContent = t('rateAll');
+          return
+        }
+        const button = $('evaluationForm').querySelector('[type="submit"]');
+        button.disabled = true;
         try {
-          const scores = criteria.map(c => ({criterion_id:c.id,score:ratings[c.id]}));
-          const {data,error} = await supabase.rpc('submit_evaluation',{
-            p_session_token:studentSessionToken,
-            p_teacher_id:selectedTeacher,
-            p_scores:scores,
-            p_comment:$('comment').value.trim() || null
+          const scores = criteria.map(c => ({
+            criterion_id: c.id,
+            score: Number(ratings[c.id])
+          }));
+          const {
+            error
+          } = await supabase.rpc('submit_evaluation', {
+            p_session_token: studentToken,
+            p_teacher_id: selectedTeacher,
+            p_scores: scores,
+            p_comment: $('comment').value.trim()
           });
           if (error) throw error;
-          $('evaluationForm').hidden = true; $('successBox').hidden = false;
-          $('successMessage').textContent = `Your evaluation for ${teachers.find(t=>t.id===selectedTeacher)?.name || 'the selected teacher'} has been saved successfully.`;
-          $('evaluationError').textContent = '';
-        } catch (error) {
-          console.error('Evaluation submission error:',error);
-          message('evaluationError',error.message || 'Your evaluation could not be submitted. Please try again.');
+          $('evaluationForm').hidden = true;
+          $('successBox').hidden = false;
+          $('successMessage').textContent = t('saved');
+          $('evaluationError').textContent = ''
+        } catch (err) {
+          console.error(err);
+          $('evaluationError').textContent = err.message || t('unknownError')
         } finally {
-          isSubmitting = false; button.disabled = false; button.innerHTML = 'Submit evaluation <span aria-hidden="true">→</span>';
+          button.disabled = false
         }
+      }
+
+      function renderTeacherSummary() {
+        if (!dashboardData) return;
+        const {
+          evaluations,
+          scores,
+          teacherRows,
+          criterionRows
+        } = dashboardData;
+        $('surveyBars').innerHTML = teacherRows.map(teacher => {
+          const count = evaluations.filter(e => String(e.teacher_id) === String(teacher.id)).length,
+            selected = String(selectedSummaryTeacher) === String(teacher.id);
+          return `<button type="button" class="teacher-summary-button${selected?' selected':''}" data-summary-teacher="${esc(teacher.id)}" aria-expanded="${selected}"><span><strong>${esc(teacher.name)}</strong><small>${esc(teacher.subject||'')} · ${t('clickDetails')}</small></span><span class="teacher-summary-count">${count}</span></button>`
+        }).join('') || `<div class="empty">${t('noTeachers')}</div>`;
+        const teacher = teacherRows.find(row => String(row.id) === String(selectedSummaryTeacher));
+        if (!teacher) {
+          $('teacherEvaluationDetails').innerHTML = '';
+          return
+        }
+        const rows = evaluations.filter(e => String(e.teacher_id) === String(teacher.id));
+        if (!rows.length) {
+          $('teacherEvaluationDetails').innerHTML = `<div class="empty">${t('noTeacherEvaluations')}</div>`;
+          return
+        }
+        $('teacherEvaluationDetails').innerHTML = rows.map(e => {
+          const es = scores.filter(s => String(s.evaluation_id) === String(e.id)),
+            scoreHtml = es.map(s => {
+              const c = criterionRows.find(x => String(x.id) === String(s.criterion_id));
+              return `<span class="evaluation-score-chip">${esc(c?.label||'')}: <b>${esc(s.score)}/5</b></span>`
+            }).join(''),
+            date = e.created_at ? new Date(e.created_at).toLocaleString(t('dateLocale')) : '';
+          return `<article class="evaluation-detail-card"><div class="evaluation-detail-head"><div><strong>${esc(e.student_name_snapshot||t('studentUnknown'))}</strong><small>${t('evaluationDate')}: ${esc(date)}</small></div></div><div class="evaluation-score-list">${scoreHtml||`<span class="muted">${t('noScores')}</span>`}</div>${e.comment?.trim()?`<p class="evaluation-comment">${esc(e.comment)}</p>`:''}</article>`
+        }).join('')
       }
       async function renderResults() {
         if (role !== 'admin') return;
-        $('metrics').innerHTML = '<article class="metric"><small>Loading database records</small><strong>…</strong><p>Please wait</p></article>';
+        $('metrics').innerHTML = `<div class="empty">${t('loading')}</div>`;
         try {
-          const [evalRes,scoreRes,teacherRes,criteriaRes] = await Promise.all([
-            supabase.from('evaluations').select('id,student_name_snapshot,student_code_snapshot,comment,created_at,teacher_id').order('created_at',{ascending:false}),
-            supabase.from('evaluation_scores').select('evaluation_id,criterion_id,score'),
-            supabase.from('teachers').select('id,name,subject'),
-            supabase.from('evaluation_criteria').select('id,code,label')
-          ]);
-          for (const r of [evalRes,scoreRes,teacherRes,criteriaRes]) if (r.error) throw r.error;
-          const evaluations = evalRes.data || [], scores = scoreRes.data || [], teacherRows = teacherRes.data || [], criterionRows = criteriaRes.data || [];
-          const teacherMap = Object.fromEntries(teacherRows.map(t=>[t.id,t]));
-          const criterionMap = Object.fromEntries(criterionRows.map(c=>[c.id,c]));
-          const scoreValues = scores.map(s=>Number(s.score)).filter(Number.isFinite);
-          const average = scoreValues.length ? (scoreValues.reduce((a,b)=>a+b,0)/scoreValues.length).toFixed(2) : '—';
-          $('metrics').innerHTML = `<article class="metric"><small>Total evaluations</small><strong>${evaluations.length}</strong><p>Saved in the database</p></article><article class="metric"><small>Average rating</small><strong>${average}<small style="display:inline"> / 5</small></strong><p>Across submitted scores</p></article><article class="metric"><small>Active teachers</small><strong>${teacherRows.filter(t=>t.active!==false).length || teacherRows.length}</strong><p>Teacher records</p></article><article class="metric"><small>Written comments</small><strong>${evaluations.filter(e=>(e.comment||'').trim()).length}</strong><p>Optional student feedback</p></article>`;
-          $('criterionBars').innerHTML = criterionRows.map(c=>{
-            const vals = scores.filter(s=>s.criterion_id===c.id).map(s=>Number(s.score)).filter(Number.isFinite);
-            const avg = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
-            return `<div class="barrow"><label>${escapeHtml(c.label)}</label><div class="track"><div class="fill" style="width:${avg*20}%"></div></div><b>${vals.length?avg.toFixed(1):'—'}</b></div>`;
-          }).join('') || '<div class="empty">No evaluation criteria found.</div>';
-          $('surveyBars').innerHTML = teacherRows.map(t=>{
-            const count = evaluations.filter(e=>e.teacher_id===t.id).length;
-            const max = Math.max(1,...teacherRows.map(x=>evaluations.filter(e=>e.teacher_id===x.id).length));
-            return `<div class="barrow"><label>${escapeHtml(t.name)} · ${escapeHtml(t.subject||'')}</label><div class="track"><div class="fill" style="width:${count/max*100}%"></div></div><b>${count}</b></div>`;
-          }).join('') || '<div class="empty">No teacher records found.</div>';
-          const comments = evaluations.filter(e=>(e.comment||'').trim()).slice(0,10);
-          $('commentList').innerHTML = comments.length ? comments.map(e=>{
-            const t=teacherMap[e.teacher_id];
-            return `<div class="comment">“${escapeHtml(e.comment)}”<small>${escapeHtml(t?.name||'Teacher')} · ${escapeHtml(t?.subject||'')} · ${new Date(e.created_at).toLocaleString()}</small></div>`;
-          }).join('') : '<div class="empty">No written comments have been submitted.</div>';
-        } catch (error) {
-          console.error('Dashboard load error:',error);
-          $('metrics').innerHTML = `<div class="empty">Unable to load dashboard data: ${escapeHtml(error.message || 'Database request failed.')}</div>`;
-          $('criterionBars').innerHTML = ''; $('surveyBars').innerHTML = ''; $('commentList').innerHTML = '';
+          const [er, sr, tr, cr] = await Promise.all([supabase.from('evaluations').select('id,student_name_snapshot,student_code_snapshot,comment,created_at,teacher_id').order('created_at', {
+            ascending: false
+          }), supabase.from('evaluation_scores').select('evaluation_id,criterion_id,score'), supabase.from('teachers').select('id,name,subject'), supabase.from('evaluation_criteria').select('id,code,label')]);
+          for (const r of [er, sr, tr, cr])
+            if (r.error) throw r.error;
+          const evaluations = er.data || [],
+            scores = sr.data || [],
+            teacherRows = tr.data || [],
+            criterionRows = cr.data || [];
+          dashboardData = {
+            evaluations,
+            scores,
+            teacherRows,
+            criterionRows
+          };
+          if (!teacherRows.some(x => String(x.id) === String(selectedSummaryTeacher))) selectedSummaryTeacher = '';
+          const vals = scores.map(x => Number(x.score)).filter(Number.isFinite),
+            avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2) : '—';
+          $('metrics').innerHTML = `<article class="metric"><small>${lang==='ar'?'إجمالي التقييمات':'Total evaluations'}</small><strong>${evaluations.length}</strong></article><article class="metric"><small>${lang==='ar'?'متوسط التقييم':'Average rating'}</small><strong>${avg}</strong></article><article class="metric"><small>${lang==='ar'?'المعلمون':'Teachers'}</small><strong>${teacherRows.length}</strong></article><article class="metric"><small>${lang==='ar'?'التعليقات المكتوبة':'Written comments'}</small><strong>${evaluations.filter(e=>e.comment?.trim()).length}</strong></article>`;
+          $('criterionBars').innerHTML = criterionRows.map(c => {
+            const a = scores.filter(s => String(s.criterion_id) === String(c.id)).map(s => Number(s.score)).filter(Number.isFinite),
+              mean = a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+            return `<div class="barrow"><label>${esc(c.label)}</label><div class="track"><div class="fill" style="width:${mean*20}%"></div></div><b>${a.length?mean.toFixed(1):'—'}</b></div>`
+          }).join('') || `<div class="empty">${t('noCriteria')}</div>`;
+          renderTeacherSummary();
+          const comments = evaluations.filter(e => e.comment?.trim()).slice(0, 10);
+          $('commentList').innerHTML = comments.map(e => {
+            const teacher = teacherRows.find(x => String(x.id) === String(e.teacher_id));
+            return `<div class="comment">“${esc(e.comment)}”<small>${esc(teacher?.name||t('teacher'))} · ${e.created_at?new Date(e.created_at).toLocaleString(t('dateLocale')):''}</small></div>`
+          }).join('') || `<div class="empty">${t('noComments')}</div>`
+        } catch (err) {
+          console.error(err);
+          $('metrics').innerHTML = `<div class="empty">${t('dashboardError')}${esc(err.message||'')}</div>`;
+          $('criterionBars').innerHTML = '';
+          $('surveyBars').innerHTML = '';
+          $('teacherEvaluationDetails').innerHTML = '';
+          $('commentList').innerHTML = ''
         }
       }
       async function logout() {
-        if (role === 'admin') { try { await supabase.auth.signOut(); } catch(e) { console.warn(e); } }
-        role = ''; adminSession = null; studentSessionToken = ''; studentName = ''; studentCode = '';
-        ['classvoice-student-session','classvoice-student-name','classvoice-student-code'].forEach(k=>sessionStorage.removeItem(k));
-        ratings = {}; selectedTeacher = ''; $('comment').value = '';
-        resetLoginSelection(); $('evaluationForm').hidden = false; $('successBox').hidden = true; show('login');
+        if (role === 'admin') await supabase.auth.signOut();
+        role = '';
+        studentToken = '';
+        studentName = '';
+        sessionStorage.removeItem('classvoice-student-session');
+        sessionStorage.removeItem('classvoice-student-name');
+        selectedTeacher = '';
+        ratings = {};
+        $('roleSelection').hidden = false;
+        $('loginForm').hidden = true;
+        show('login')
       }
-      document.querySelectorAll('[data-account-type]').forEach(button=>button.addEventListener('click',()=>{
-        selectedAccountType = button.dataset.accountType;
-        $('roleSelection').hidden = true; $('credentialsFields').hidden = false; $('loginSubmit').hidden = false;
-        const isStudent = selectedAccountType === 'student';
-        $('studentUsernameField').hidden = false; $('studentCodeField').hidden = !isStudent;
-        $('activationField').hidden = true; $('generatedPinPanel').hidden = true; $('toggleActivation').hidden = !isStudent; studentLoginMode = 'login'; generatedStudentPin = ''; $('accessCode').parentElement.hidden = false; $('accessCode').required = true; $('activationCode').required = false;
-        $('usernameLabel').textContent = isStudent ? 'Full name' : 'Administrator email';
-        $('username').type = 'text'; $('username').autocomplete = isStudent ? 'name' : 'username';
-        $('username').placeholder = isStudent ? 'Enter your registered full name' : 'Enter administrator email';
-        $('username').value = ''; $('studentCode').value = ''; $('accessCode').value = '';
-        $('accessCodeLabel').textContent = isStudent ? '4-digit PIN' : 'Password';
-        $('accessCode').placeholder = isStudent ? 'Enter your 4-digit PIN' : 'Enter your password';
-        $('accessCode').inputMode = isStudent ? 'numeric' : 'text'; $('accessCode').maxLength = isStudent ? 4 : 128;
-        $('loginHeading').textContent = isStudent ? 'Student login' : 'Admin login';
-        $('loginSubtitle').textContent = isStudent ? 'Use your name, student code and 4-digit PIN to continue.' : 'Sign in with your authorized administrator account.';
-        $('accountHint').textContent = isStudent ? 'First-time students can create a unique 4-digit PIN using their registered name and student code.' : 'Administrator access is verified through the school account.';
-        $('loginSubmit').innerHTML = isStudent ? 'Continue to evaluation <span aria-hidden="true">→</span>' : 'Open dashboard <span aria-hidden="true">→</span>';
-        $('loginError').textContent = ''; (isStudent ? $('username') : $('username')).focus();
+      $('languageToggle').addEventListener('click', () => {
+        lang = lang === 'en' ? 'ar' : 'en';
+        localStorage.setItem('mbn-language-v2', lang);
+        applyLanguage()
+      });
+      document.querySelectorAll('[data-account-type]').forEach(b => b.addEventListener('click', () => loginMode(b.dataset.accountType)));
+      $('changeAccountType').addEventListener('click', () => {
+        $('loginForm').hidden = true;
+        $('roleSelection').hidden = false;
+        accountType = ''
+      });
+      $('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        accountType === 'admin' ? adminLogin() : studentLogin()
+      });
+      $('toggleActivation').addEventListener('click', activateStudent);
+      $('evaluationForm').addEventListener('submit', submitEvaluation);
+      $('anotherButton').addEventListener('click', () => {
+        ratings = {};
+        selectedTeacher = '';
+        $('comment').value = '';
+        $('evaluationForm').hidden = false;
+        $('successBox').hidden = true;
+        renderTeacherCards();
+        renderCriteria()
+      });
+      $('refreshResults').addEventListener('click', renderResults);
+      $('logoutButton').addEventListener('click', logout);
+      document.addEventListener('click', e => {
+        const view = e.target.closest('[data-view]');
+        if (view) {
+          show(view.dataset.view);
+          return
+        }
+        const start = e.target.closest('[data-action="login"]');
+        if (start) {
+          $('loginArea').scrollIntoView({
+            behavior: 'smooth'
+          });
+          return
+        }
+        const teacher = e.target.closest('[data-teacher]');
+        if (teacher) {
+          selectedTeacher = teacher.dataset.teacher;
+          renderTeacherCards();
+          return
+        }
+        const summary = e.target.closest('[data-summary-teacher]');
+        if (summary) {
+          const id = summary.dataset.summaryTeacher;
+          selectedSummaryTeacher = String(selectedSummaryTeacher) === String(id) ? '' : id;
+          renderTeacherSummary();
+          return
+        }
+        const star = e.target.closest('[data-criterion]');
+        if (star) {
+          ratings[star.dataset.criterion] = Number(star.dataset.score);
+          renderCriteria()
+        }
+      });
+      [$('brandHome'), $('footerHome')].forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        show(role === 'admin' ? 'results' : role === 'student' ? 'feedback' : 'login')
       }));
-      $('changeAccountType').addEventListener('click',resetLoginSelection);
-      $('toggleActivation').addEventListener('click',()=>{
-        studentLoginMode = studentLoginMode === 'login' ? 'activate' : 'login';
-        $('activationField').hidden = studentLoginMode !== 'activate';
-        $('accessCode').parentElement.hidden = studentLoginMode === 'activate';
-        $('accessCode').required = studentLoginMode === 'login';
-        $('activationCode').required = false;
-        $('loginHeading').textContent = studentLoginMode === 'activate' ? 'Create student PIN' : 'Student login';
-        $('loginSubtitle').textContent = studentLoginMode === 'activate' ? 'Create a unique 4-digit PIN using your registered student details.' : 'Use your name, student code and 4-digit PIN to continue.';
-        $('loginSubmit').textContent = studentLoginMode === 'activate' ? 'Create my PIN' : 'Continue to evaluation →';
-        $('toggleActivation').textContent = studentLoginMode === 'activate' ? 'Already have a PIN? Student login' : 'First time here? Create your PIN';
-        $('loginError').textContent = '';
-      });
-      $('copyGeneratedPin').addEventListener('click',async()=>{
-        if (!generatedStudentPin) return;
-        try { await navigator.clipboard.writeText(generatedStudentPin); $('copyPinStatus').textContent = 'PIN copied. Keep it in a safe place.'; }
-        catch(e) { $('copyPinStatus').textContent = 'Automatic copy is unavailable. Please select and copy the PIN above.'; }
-      });
-      $('loginForm').addEventListener('submit',e=>{e.preventDefault(); if(selectedAccountType==='student') { if(studentLoginMode==='activate') activateStudent(); else studentLogin(); } else if(selectedAccountType==='admin') adminLogin(); });
-      document.addEventListener('click',event=>{
-        const viewButton = event.target.closest('[data-view]'); if(viewButton){show(viewButton.dataset.view);return;}
-        const teacherButton = event.target.closest('[data-teacher]'); if(teacherButton){selectedTeacher=teacherButton.dataset.teacher;renderTeachers();return;}
-        const starButton = event.target.closest('[data-criterion]'); if(starButton){ratings[starButton.dataset.criterion]=Number(starButton.dataset.score);renderCriteria();return;}
-      });
-      $('evaluationForm').addEventListener('submit',submitEvaluation);
-      $('anotherButton').addEventListener('click',()=>{ratings={};$('comment').value='';$('evaluationForm').hidden=false;$('successBox').hidden=true;renderCriteria();show('feedback');});
-      $('logoutButton').addEventListener('click',logout);
-      $('refreshResults').addEventListener('click',()=>{if(role==='admin')renderResults();});
-      [$('brandHome'),$('footerHome')].forEach(el=>el.addEventListener('click',event=>{event.preventDefault();if(role==='student')show('feedback');else if(role==='admin')show('results');}));
-
-      (async function initialize(){
-        $('studentUsernameField').hidden = true; $('studentCodeField').hidden = true; $('activationField').hidden = true; $('toggleActivation').hidden = true;
-        $('loginSubmit').hidden = true; $('credentialsFields').hidden = true;
-        const {data:{session}} = await supabase.auth.getSession();
-        if (session) {
+      (async function init() {
+        applyLanguage();
+        $('studentUsernameField').hidden = true;
+        $('studentCodeField').hidden = true;
+        $('studentCode').required = false;
+        $('loginForm').hidden = true;
+        try {
+          const {
+            data: {
+              session
+            }
+          } = await supabase.auth.getSession();
+          if (session) {
+            const {
+              data: profile
+            } = await supabase.from('profiles').select('role').eq('user_id', session.user.id).single();
+            if (profile?.role === 'admin') {
+              role = 'admin';
+              await renderResults();
+              show('results');
+              return
+            }
+            await supabase.auth.signOut()
+          }
+        } catch (e) {
+          console.warn(e)
+        }
+        if (studentToken) {
+          role = 'student';
           try {
-            const {data:profile,error} = await supabase.from('profiles').select('role').eq('user_id',session.user.id).single();
-            if (!error && profile?.role==='admin') { role='admin'; adminSession=session; await renderResults(); show('results'); return; }
-          } catch(e) { console.warn('Could not restore administrator session:',e); }
-          await supabase.auth.signOut();
+            await loadEvaluationOptions();
+            show('feedback');
+            return
+          } catch (e) {
+            console.warn(e);
+            sessionStorage.removeItem('classvoice-student-session');
+            studentToken = '';
+            role = ''
+          }
         }
-        if (studentSessionToken) {
-          role='student';
-          try { await loadEvaluationOptions(); $('evaluationForm').hidden=false; $('successBox').hidden=true; show('feedback'); return; }
-          catch(e) { console.warn('Could not restore student session:',e); }
-          sessionStorage.removeItem('classvoice-student-session'); studentSessionToken=''; role='';
-        }
-        show('login');
+        show('login')
       })();
     })();
+
   </script>
 </body>
+
 </html>
