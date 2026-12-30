@@ -168,7 +168,21 @@
 
     .lang-button {
       border: 1px solid var(--line);
-      background: #fff
+      background: #fff;
+      color: var(--green)
+    }
+
+    .language-strip {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 10px 0 0;
+      display: flex;
+      justify-content: flex-start;
+      direction: ltr
+    }
+
+    .language-strip .lang-button {
+      box-shadow: 0 3px 12px rgba(23, 75, 58, .08)
     }
 
     .page {
@@ -704,6 +718,10 @@
         flex-wrap: wrap
       }
 
+      .language-strip {
+        width: calc(100% - 28px)
+      }
+
       .header-actions {
         flex: 1;
         justify-content: flex-end
@@ -807,6 +825,7 @@
       </div>
     </div>
   </header>
+  <div class="language-strip"><button class="lang-button" id="languageToggle" type="button">العربية</button></div>
   <main class="wrap">
     <section class="page active" id="loginPage">
       <div class="hero">
@@ -893,7 +912,7 @@
   </main>
   <footer class="footer">
     <div class="footer-inner"><a class="brand" href="#" id="footerHome"><span class="emblem"><img src="https://mbn-edu.om/static/img/logo.png" alt="Musa bin Nusair School logo" loading="lazy"></span><span class="brand-copy"><strong data-i18n="school">Musa bin Nusair School</strong><small data-i18n="ministry">Ministry of Education – Sultanate of Oman</small></span></a>
-      <div class="footer-tools"><div class="footer-note"><i></i><span data-i18n="footerLine">Learn, reflect, and grow.</span></div><button class="lang-button" id="languageToggle" type="button">العربية</button></div>
+      <div class="footer-tools"><div class="footer-note"><i></i><span data-i18n="footerLine">Learn, reflect, and grow.</span></div></div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
