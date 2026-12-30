@@ -47,7 +47,3 @@ The interface supports Arabic and English languages, with appropriate right-to-l
 - **Institution:** Musa bin Nusair School
 - **Country:** Sultanate of Oman
 - **Project Type:** Educational Web Application
-- **Purpose:** Practical University Project – Website Design and Development
-
-## Note
-This project is developed for educational and practical evaluation purposes. The platform is intended to demonstrate website design, front-end development, database integration, and the use of modern web technologies in an educational environment.
